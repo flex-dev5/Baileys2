@@ -1,0 +1,240 @@
+{
+  "users": {
+    "201128787013@s.whatsapp.net": {
+      "name": "Ahmed Shehap",
+      "exp": 0,
+      "level": 1,
+      "limit": 10,
+      "coins": 0,
+      "lastClaim": 1769817570615,
+      "registered": true,
+      "banned": false,
+      "warn": 0,
+      "premium": true,
+      "premiumExpire": 0,
+      "role": "owner",
+      "stats": {
+        "totalMessages": 0,
+        "totalCommands": 0,
+        "lastActivity": 1769817570615
+      },
+      "language": "ar",
+      "metadata": {},
+      "lastActivity": 1769818647461
+    },
+    "3584573995740:9@s.whatsapp.net": {
+      "name": "Nana",
+      "exp": 0,
+      "level": 1,
+      "limit": 10,
+      "coins": 0,
+      "lastClaim": 1769817576379,
+      "registered": false,
+      "banned": false,
+      "warn": 0,
+      "premium": false,
+      "premiumExpire": 0,
+      "role": "user",
+      "stats": {
+        "totalMessages": 0,
+        "totalCommands": 0,
+        "lastActivity": 1769817576379
+      },
+      "language": "ar",
+      "metadata": {},
+      "lastActivity": 1769818174767
+    },
+    "201151094460@s.whatsapp.net": {
+      "name": "𝐀𝐛𝐝𝐞𝐥𝐫𝐚𝐡𝐦𝐚𝐧",
+      "exp": 0,
+      "level": 1,
+      "limit": 10,
+      "coins": 0,
+      "lastClaim": 1769817582795,
+      "registered": true,
+      "banned": false,
+      "warn": 0,
+      "premium": true,
+      "premiumExpire": 0,
+      "role": "owner",
+      "stats": {
+        "totalMessages": 0,
+        "totalCommands": 0,
+        "lastActivity": 1769817582795
+      },
+      "language": "ar",
+      "metadata": {},
+      "lastActivity": 1769818711725
+    },
+    "994406298149:52@s.whatsapp.net": {
+      "name": "ERIN MD",
+      "exp": 0,
+      "level": 1,
+      "limit": 10,
+      "coins": 0,
+      "lastClaim": 1769817955891,
+      "registered": false,
+      "banned": false,
+      "warn": 0,
+      "premium": false,
+      "premiumExpire": 0,
+      "role": "user",
+      "stats": {
+        "totalMessages": 0,
+        "totalCommands": 0,
+        "lastActivity": 1769817955891
+      },
+      "language": "ar",
+      "metadata": {},
+      "lastActivity": 1769818251924
+    }
+  },
+  "chats": {
+    "group": {
+      "120363423794637856@g.us": {
+        "name": ".",
+        "description": "Unknown",
+        "url": "Unknown",
+        "detect": false,
+        "welcome": false,
+        "mute": false,
+        "muteAt": 0,
+        "banned": false,
+        "bannedAt": 0,
+        "antiFake": false,
+        "antiLink": false,
+        "antiSpam": true,
+        "antiBadword": false,
+        "autoDownload": false,
+        "autoLevel": true,
+        "onlyCreator": false,
+        "onlyAdmin": false,
+        "joinAt": 1769817570615,
+        "expiredAt": 0,
+        "settings": {
+          "maxWarning": 3,
+          "muteDuration": 60
+        },
+        "stats": {
+          "totalMessages": 0,
+          "totalCommands": 0,
+          "lastActivity": 1769818711725
+        },
+        "member": {
+          "201128787013@s.whatsapp.net": {
+            "name": "Ahmed Shehap",
+            "exp": 0,
+            "level": 1,
+            "joinAt": 1769817570615,
+            "lastSeen": 1769818647461,
+            "isAdmin": true,
+            "isCreator": true,
+            "warn": 0,
+            "muted": false,
+            "muteExpire": 0,
+            "stats": {
+              "messages": 0,
+              "commands": 0,
+              "lastActivity": 1769818647461
+            },
+            "language": "ar",
+            "metadata": {}
+          },
+          "3584573995740:9@s.whatsapp.net": {
+            "name": "Nana",
+            "exp": 0,
+            "level": 1,
+            "joinAt": 1769817576379,
+            "lastSeen": 1769818174767,
+            "isAdmin": false,
+            "isCreator": false,
+            "warn": 0,
+            "muted": false,
+            "muteExpire": 0,
+            "stats": {
+              "messages": 0,
+              "commands": 0,
+              "lastActivity": 1769818174767
+            },
+            "language": "ar",
+            "metadata": {}
+          },
+          "201151094460@s.whatsapp.net": {
+            "name": "𝐀𝐛𝐝𝐞𝐥𝐫𝐚𝐡𝐦𝐚𝐧",
+            "exp": 0,
+            "level": 1,
+            "joinAt": 1769817582795,
+            "lastSeen": 1769818711725,
+            "isAdmin": true,
+            "isCreator": false,
+            "warn": 0,
+            "muted": false,
+            "muteExpire": 0,
+            "stats": {
+              "messages": 0,
+              "commands": 0,
+              "lastActivity": 1769818711725
+            },
+            "language": "ar",
+            "metadata": {}
+          },
+          "994406298149:52@s.whatsapp.net": {
+            "name": "ERIN MD",
+            "exp": 0,
+            "level": 1,
+            "joinAt": 1769817955891,
+            "lastSeen": 1769818251924,
+            "isAdmin": false,
+            "isCreator": false,
+            "warn": 0,
+            "muted": false,
+            "muteExpire": 0,
+            "stats": {
+              "messages": 0,
+              "commands": 0,
+              "lastActivity": 1769818251924
+            },
+            "language": "ar",
+            "metadata": {}
+          }
+        }
+      }
+    },
+    "private": {},
+    "channel": {}
+  },
+  "settings": {
+    "966557365457@s.whatsapp.net": {
+      "name": "966557365457@s.whatsapp.net",
+      "onlyMe": false,
+      "onlyOwner": false,
+      "onlyPrivate": false,
+      "onlyGroup": false,
+      "autoRead": true,
+      "autoReply": false,
+      "autoReact": false,
+      "autoLevel": true,
+      "autoDownload": false,
+      "autoNotification": false,
+      "antiCall": false,
+      "antiPrivate": false,
+      "antiGroup": false,
+      "antiSpam": true,
+      "linked": false,
+      "blacklist": {},
+      "stats": {
+        "totalUsers": 0,
+        "totalGroups": 9,
+        "totalMessages": 0,
+        "totalCommands": 0
+      },
+      "upTime": {
+        "connect": 78.282389882,
+        "online": 1769817570530.7175,
+        "action": 1769817570609
+      }
+    }
+  },
+  "msgs": {},
+  "error": {}
+}

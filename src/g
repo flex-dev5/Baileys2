@@ -1,0 +1,178 @@
+ await conn.sendMessage(m.chat, {
+
+      viewOnceMessage: {
+
+        message: {
+
+          interactiveMessage: {
+
+            header: { title: `RAMADAN-BOT🤖` },
+
+            body: {
+
+              text: `*Hello to Ramadan-Bot😊*
+
+*[UR INFORMATION😌🫵]*
+
+*XP🎴:*
+
+*Role🃏:*
+
+*Name🏹:*
+
+*Country🇺🇳:*
+
+*[My-information🤖]*
+
+*NAME🤖: ramadan-bot*
+
+*Make by✨: Team-s*
+
+*[Rules before use the Bot😊]*
+
+*Don't spam❌*
+
+*Dont  swearing❌// لا تسب*`,
+
+            },
+
+            header: {
+
+              hasMediaAttachment: true,
+
+              imageMessage: messa.imageMessage
+
+            },
+
+            contextInfo: {
+
+              mentionedJid: [m.sender],
+
+              isForwarded: false,
+
+            },
+
+            nativeFlowMessage: {
+
+              buttons: [
+
+                {
+
+                  name: 'single_select',
+
+                  buttonParamsJson: JSON.stringify({
+
+                    title: 'RAMADAN LIST',
+
+                    sections: [
+
+                      {
+
+                        title: 'Hello to ramadan bot world',
+
+                        highlight_label: 'Take Ur Time😊',
+
+                        rows: [
+
+                          {
+
+                            header: 'القسم الاول',
+
+                            title: '『⛩️┃اسـ❄️ـتدعاء قـسـ📿ـم الدي🕌ـن┃⛩️』',
+
+                            description: '『⛩️┃هنا حيث يوجد الكثير من الحسانات و الاذكار و القرأن و ما هو يساعد في الطريق الى الجنة 🕋┃⛩️』',
+
+                            id: '.م1'
+
+                          },
+
+                          
+
+                          
+                        ]
+
+                      }
+
+                    ]
+
+                  }),
+
+                  messageParamsJson: ''
+
+                },
+
+            
+
+                {
+
+                  name: "quick_reply",
+
+                  buttonParamsJson: JSON.stringify({
+
+                    display_text: "SOON",
+
+                    id: ""
+
+                  })
+
+                },
+
+                {
+
+                  name: "cta_url",
+
+                  buttonParamsJson: JSON.stringify({
+
+                    display_text: "SOON",
+
+                    url: "https://wa.me/201151094460",
+
+                    merchant_url: "https://wa.me/201151094460"
+
+                  })
+
+                },
+
+                {
+
+                  name: "cta_url",
+
+                  buttonParamsJson: JSON.stringify({
+
+                    display_text: "SOON",
+
+                    url: "https://whatsapp.com/channel/0029VaiUhw5BFLgV89U3rT18",
+
+                    merchant_url: "https://whatsapp.com/channel/0029VaiUhw5BFLgV89U3rT18"
+
+                  })
+
+                },
+
+                {
+
+                  name: "cta_url",
+
+                  buttonParamsJson: JSON.stringify({
+
+                    display_text: "SOON",
+
+                    url: "https://chat.whatsapp.com/EorEp8p1KAMKDu6WFiM1n8",
+
+                    merchant_url: "https://chat.whatsapp.com/EorEp8p1KAMKDu6WFiM1n8"
+
+                  })
+
+                }
+
+              ]
+
+            }
+
+          }
+
+        }
+
+      }
+
+    }, {});
