@@ -41,6 +41,8 @@ let pairingCode = null;
 let pairingTimeout = null;
 let socketCreds = null;
 let connectionOptions = null;
+let cleanCacheInterval = null;
+let saveDbInterval = null;
 
 let authPath = global.dirBot.session;
 let defaultNumber = global.authBot.number;
@@ -207,6 +209,8 @@ async function connectionUpdate(update) {
             clearInterval(groupSyncInterval);
             groupSyncInterval = null;
         }
+
+        stopConnectionIntervals();
         
         await handleConnectionClose(lastDisconnect);
     }
@@ -307,6 +311,8 @@ async function restartAuthentication() {
         clearInterval(groupSyncInterval);
         groupSyncInterval = null;
     }
+
+    stopConnectionIntervals();
     
     await global.reloadHandler(true).catch(console.error);
 }
@@ -372,6 +378,8 @@ async function deleteSessionFiles() {
         clearInterval(groupSyncInterval);
         groupSyncInterval = null;
     }
+
+    stopConnectionIntervals();
     
     await global.reloadHandler(true).catch(console.error);
 }
@@ -613,13 +621,29 @@ global.reloadHandler = setupHandler;
 global.loadTools = setupTools;
 
 async function setupConnectionListeners() {
-    setInterval(() => {
-       cleanCaching();
-    }, 180000);
-    
-    setInterval(async () => {
-       await global.saveDatabase();
-    }, 30 * 1000);
+    if (!cleanCacheInterval) {
+        cleanCacheInterval = setInterval(() => {
+            cleanCaching();
+        }, 180000);
+    }
+
+    if (!saveDbInterval) {
+        saveDbInterval = setInterval(async () => {
+            await global.saveDatabase();
+        }, 30 * 1000);
+    }
+}
+
+function stopConnectionIntervals() {
+    if (cleanCacheInterval) {
+        clearInterval(cleanCacheInterval);
+        cleanCacheInterval = null;
+    }
+
+    if (saveDbInterval) {
+        clearInterval(saveDbInterval);
+        saveDbInterval = null;
+    }
 }
 
 main();
