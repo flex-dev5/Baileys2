@@ -43,6 +43,13 @@ let socketCreds = null;
 let connectionOptions = null;
 let cleanCacheInterval = null;
 let saveDbInterval = null;
+let reconnectAttempts = 0;
+let reconnectTimer = null;
+let isLoggedOut = false;
+
+const MAX_RECONNECT_ATTEMPTS = 5;
+const RECONNECT_BASE_DELAY_MS = 2000;
+const RECONNECT_MAX_DELAY_MS = 30000;
 
 let authPath = global.dirBot.session;
 let defaultNumber = global.authBot.number;
@@ -182,6 +189,7 @@ async function connectionUpdate(update) {
     
     if (connection === 'open') {
         clearPairingTimeout();
+        resetReconnectState();
         
         console.log(chalk.blue('  ⏦ Connecting to ') + chalk.green(conn.user.name ? conn.user.name : conn.user.jid));
         console.log(chalk.green('  ✓ Bot is now online and ready'));
@@ -324,38 +332,79 @@ async function handleConnectionClose(lastDisconnect) {
     if (statusCode == DisconnectReason.badSession) {
       console.log();
       console.log(chalk.yellow('  ⎋ Connection closed. Reason: ') + chalk.red('Bad session. Deleting session files...'));
-      await deleteSessionFiles();
+      resetReconnectState();
+      await handleLoggedOut();
+      return;
     }
     
     if (statusCode == DisconnectReason.loggedOut) {
       console.log();
       console.log(chalk.yellow('  ⎋ Connection closed. Reason: ') + chalk.red('Logged out from WhatsApp'));
-      await deleteSessionFiles();
+      resetReconnectState();
+      await handleLoggedOut();
+      return;
     }
     
     if (statusCode == DisconnectReason.timedOut) {
       console.log();
       console.log(chalk.yellow('  ⎋ Connection closed. Reason: ') + chalk.yellow('Connection timeout'));
-      await restartAuthentication();
+      scheduleReconnect('Connection timeout');
+      return;
     }
     
     if (statusCode == DisconnectReason.connectionLost) {
       console.log(chalk.yellow('  ⎋ Connection closed. Reason: ') + chalk.yellow('Connection lost'));
-      await restartAuthentication();
+      scheduleReconnect('Connection lost');
+      return;
     }
     
     if (statusCode == DisconnectReason.connectionClosed) {
       console.log(chalk.yellow('  ⎋ Connection closed. Reason: ') + chalk.yellow('Connection closed'));
-      await restartAuthentication();
+      scheduleReconnect('Connection closed');
+      return;
     }
     
     if (statusCode == DisconnectReason.restartRequired) {
       console.log(chalk.yellow('  ⎋ Connection closed. Reason: ') + chalk.yellow('Restart required'));
-      await restartAuthentication();
+      scheduleReconnect('Restart required');
+      return;
+    }
+
+    scheduleReconnect('Unknown disconnect reason');
+}
+
+function resetReconnectState() {
+    reconnectAttempts = 0;
+    isLoggedOut = false;
+    if (reconnectTimer) {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
     }
 }
 
-async function deleteSessionFiles() {
+async function handleLoggedOut() {
+    if (isLoggedOut) return;
+    isLoggedOut = true;
+    await deleteSessionFiles({ restart: false });
+    await startAuthentication();
+}
+
+function scheduleReconnect(reason) {
+    if (reconnectTimer) return;
+    if (reconnectAttempts >= MAX_RECONNECT_ATTEMPTS) {
+        console.log(chalk.red(`  ✗ Max reconnect attempts reached (${MAX_RECONNECT_ATTEMPTS}). Please restart manually.`));
+        return;
+    }
+    reconnectAttempts += 1;
+    const delayMs = Math.min(RECONNECT_BASE_DELAY_MS * (2 ** (reconnectAttempts - 1)), RECONNECT_MAX_DELAY_MS);
+    console.log(chalk.yellow(`  ↻ Reconnecting in ${Math.round(delayMs / 1000)}s... (${reason})`));
+    reconnectTimer = setTimeout(async () => {
+        reconnectTimer = null;
+        await restartAuthentication();
+    }, delayMs);
+}
+
+async function deleteSessionFiles({ restart = true } = {}) {
     try {
         const sessionDir = authPath;
         
@@ -380,8 +429,10 @@ async function deleteSessionFiles() {
     }
 
     stopConnectionIntervals();
-    
-    await global.reloadHandler(true).catch(console.error);
+
+    if (restart) {
+        await global.reloadHandler(true).catch(console.error);
+    }
 }
 
 async function setupDatabase() {
